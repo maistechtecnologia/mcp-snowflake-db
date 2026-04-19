@@ -17,12 +17,12 @@ async function main() {
     name: "mcp-snowflake-db",
     version: "1.0.0",
     description: result.ok
-      ? `Snowflake MCP server conectado ao account ${result.config.account} (mode: ${result.config.mode}). Use as tools disponiveis para explorar schemas, executar queries e inspecionar warehouses.`
-      : "Snowflake MCP server - NAO CONFIGURADO. Use a tool snowflake_setup para ver as instrucoes.",
+      ? `Snowflake MCP server connected to account ${result.config.account} (mode: ${result.config.mode}). Use the available tools to explore schemas, run queries, and inspect warehouses.`
+      : "Snowflake MCP server - NOT CONFIGURED. Use the snowflake_setup tool to see setup instructions.",
   });
 
   if (!result.ok) {
-    console.error(`mcp-snowflake-db: variaveis de ambiente nao configuradas: ${result.missingVars.join(", ")}`);
+    console.error(`mcp-snowflake-db: missing environment variables: ${result.missingVars.join(", ")}`);
     registerUnconfiguredTool(server, result.message);
   } else {
     registerExplorationTools(server);

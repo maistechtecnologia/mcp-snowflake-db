@@ -19,57 +19,57 @@ export type ConfigResult =
   | { ok: false; missingVars: string[]; message: string };
 
 export const SETUP_INSTRUCTIONS = `
-=== mcp-snowflake-db: Configuracao necessaria ===
+=== mcp-snowflake-db: Configuration Required ===
 
-Este MCP server precisa de variaveis de ambiente para conectar ao Snowflake.
+This MCP server requires environment variables to connect to Snowflake.
 
-Variaveis obrigatorias:
-  SNOWFLAKE_ACCOUNT          Account locator (ex: khb56279.us-east-1)
-  SNOWFLAKE_USER             Usuario (ex: SMIPI@GRUPOEQUATORIALENERGIA.ONMICROSOFT.COM)
+Required variables:
+  SNOWFLAKE_ACCOUNT          Account locator (e.g. khb56279.us-east-1)
+  SNOWFLAKE_USER             Username (e.g. MY_SERVICE_USER)
 
-Autenticacao (escolha uma):
-  SNOWFLAKE_PRIVATE_KEY_PATH  Caminho para chave .p8 PKCS#8 PEM (recomendado)
-  SNOWFLAKE_PASSPHRASE        Passphrase da chave (se encrypted)
-  -- OU --
+Authentication (choose one):
+  SNOWFLAKE_PRIVATE_KEY_PATH  Path to .p8 PKCS#8 PEM private key (recommended)
+  SNOWFLAKE_PASSPHRASE        Passphrase for encrypted private key
+  -- OR --
   SNOWFLAKE_PASSWORD          Password (fallback)
 
-Variaveis opcionais:
-  SNOWFLAKE_WAREHOUSE        Warehouse padrao (ex: WH_EQTLINFO)
-  SNOWFLAKE_DATABASE         Database padrao (ex: EQTLINFO_HML)
-  SNOWFLAKE_SCHEMA           Schema padrao (ex: EQTL_MA)
-  SNOWFLAKE_ROLE             Role padrao
-  SNOWFLAKE_MODE             readonly (padrao) ou readwrite
-  SNOWFLAKE_MAX_ROWS         Max linhas por query (padrao: 1000)
+Optional variables:
+  SNOWFLAKE_WAREHOUSE        Default warehouse
+  SNOWFLAKE_DATABASE         Default database
+  SNOWFLAKE_SCHEMA           Default schema
+  SNOWFLAKE_ROLE             Default role
+  SNOWFLAKE_MODE             readonly (default) or readwrite
+  SNOWFLAKE_MAX_ROWS         Max rows per query result (default: 1000)
 
-Como configurar no Claude Code / Claude Desktop (settings.json ou claude_desktop_config.json):
+Configuration example for Claude Code / Claude Desktop (settings.json or claude_desktop_config.json):
 
 {
   "mcpServers": {
     "snowflake": {
       "command": "node",
-      "args": ["/caminho/para/mcp-snowflake-db/dist/index.js"],
+      "args": ["/path/to/mcp-snowflake-db/dist/index.js"],
       "env": {
         "SNOWFLAKE_ACCOUNT": "khb56279.us-east-1",
-        "SNOWFLAKE_USER": "SEU_USUARIO",
-        "SNOWFLAKE_PRIVATE_KEY_PATH": "/caminho/para/rsa_key.p8",
-        "SNOWFLAKE_PASSPHRASE": "sua_passphrase",
-        "SNOWFLAKE_WAREHOUSE": "WH_EQTLINFO",
-        "SNOWFLAKE_DATABASE": "EQTLINFO_HML",
-        "SNOWFLAKE_SCHEMA": "EQTL_MA",
+        "SNOWFLAKE_USER": "YOUR_USER",
+        "SNOWFLAKE_PRIVATE_KEY_PATH": "/path/to/rsa_key.p8",
+        "SNOWFLAKE_PASSPHRASE": "your_passphrase",
+        "SNOWFLAKE_WAREHOUSE": "MY_WAREHOUSE",
+        "SNOWFLAKE_DATABASE": "MY_DATABASE",
+        "SNOWFLAKE_SCHEMA": "PUBLIC",
         "SNOWFLAKE_MODE": "readonly"
       }
     }
   }
 }
 
-Para gerar o par de chaves (mesmo padrao do sigma backend):
+Generating a key pair:
 
   openssl genrsa 2048 | openssl pkcs8 -topk8 -v2 aes-256-cbc -out rsa_key.p8
   openssl rsa -in rsa_key.p8 -pubout -out rsa_key.pub
 
-Registrar a chave publica no Snowflake:
+Register the public key on the Snowflake user:
 
-  ALTER USER seu_usuario SET RSA_PUBLIC_KEY='MIIBIjANBgk...';
+  ALTER USER my_user SET RSA_PUBLIC_KEY='MIIBIjANBgk...';
 `.trim();
 
 export function loadConfig(): ConfigResult {
@@ -82,14 +82,14 @@ export function loadConfig(): ConfigResult {
   if (!account) missingVars.push("SNOWFLAKE_ACCOUNT");
   if (!user) missingVars.push("SNOWFLAKE_USER");
   if (!privateKeyPath && !password) {
-    missingVars.push("SNOWFLAKE_PRIVATE_KEY_PATH ou SNOWFLAKE_PASSWORD");
+    missingVars.push("SNOWFLAKE_PRIVATE_KEY_PATH or SNOWFLAKE_PASSWORD");
   }
 
   if (missingVars.length > 0) {
     return {
       ok: false,
       missingVars,
-      message: `Variaveis de ambiente nao configuradas: ${missingVars.join(", ")}\n\n${SETUP_INSTRUCTIONS}`,
+      message: `Missing environment variables: ${missingVars.join(", ")}\n\n${SETUP_INSTRUCTIONS}`,
     };
   }
 

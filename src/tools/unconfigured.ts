@@ -7,7 +7,7 @@ export function registerUnconfiguredTool(server: McpServer, message: string): vo
     {
       title: "Snowflake Setup Required",
       description:
-        "O servidor MCP Snowflake nao esta configurado. Chame esta tool para ver as instrucoes de configuracao.",
+        "The Snowflake MCP server is not configured. Call this tool to see the setup instructions.",
       inputSchema: z.object({}),
     },
     async () => {
