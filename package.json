@@ -1,0 +1,62 @@
+{
+  "name": "mcp-snowflake-db",
+  "version": "1.0.0",
+  "description": "MCP server for Snowflake — explore schemas, run queries, write data, and inspect warehouses. Supports key-pair JWT authentication (.p8 PKCS#8 PEM, encrypted or plain). Works with Claude Desktop, Claude Code, and any MCP client.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "mcp-snowflake-db": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "snowflake",
+    "database",
+    "model-context-protocol",
+    "claude",
+    "ai",
+    "sql",
+    "data-warehouse",
+    "snowflake-jwt",
+    "pkcs8",
+    "p8",
+    "llm",
+    "tool"
+  ],
+  "author": {
+    "name": "Paulo Mesquita",
+    "url": "https://github.com/mesquitadev"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "snowflake-sdk": "^1.13.0",
+    "zod": "^3.25.36"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/snowflake-sdk": "^1.6.24",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mesquitadev/mcp-snowflake-db"
+  },
+  "homepage": "https://github.com/mesquitadev/mcp-snowflake-db#readme",
+  "bugs": {
+    "url": "https://github.com/mesquitadev/mcp-snowflake-db/issues"
+  }
+}
