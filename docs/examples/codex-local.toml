@@ -1,0 +1,7 @@
+# Merge this block into your Codex config. Replace all /ABSOLUTE/PATH placeholders.
+[mcp_servers.snowflake]
+command = "/ABSOLUTE/PATH/TO/NODE"
+args = [
+  "--env-file=/ABSOLUTE/PATH/TO/snowflake.env",
+  "/ABSOLUTE/PATH/TO/mcp-snowflake-db/dist/index.js",
+]
