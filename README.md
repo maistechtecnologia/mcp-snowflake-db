@@ -1,10 +1,10 @@
-# mcp-snowflake-db
+# @maistechtecnologia/mcp-snowflake-db
 
 An [MCP](https://modelcontextprotocol.io) (Model Context Protocol) server for **Snowflake**.
 
 Lets AI assistants explore your data warehouse schema, run queries, write data, and inspect warehouses — all through natural language.
 
-Works with Claude Desktop, Claude Code, Cursor, Windsurf, and any MCP-compatible client.
+Works with Codex, Claude Code, Claude Desktop, Cursor, VS Code/Copilot, Gemini CLI, Windsurf, and JetBrains AI Assistant.
 
 ## Features
 
@@ -18,15 +18,16 @@ Works with Claude Desktop, Claude Code, Cursor, Windsurf, and any MCP-compatible
 
 ## Quick Start
 
-```bash
-npx mcp-snowflake-db
-```
-
-Or install globally:
+Build and run locally:
 
 ```bash
-npm install -g mcp-snowflake-db
+npm ci
+npm run build
+node dist/index.js
 ```
+
+For npm availability and a pinned install command, see the
+[client setup guide](docs/clients.md).
 
 ## Configuration
 
@@ -44,7 +45,8 @@ Set these environment variables:
 | `SNOWFLAKE_SCHEMA` | No | — | Default schema |
 | `SNOWFLAKE_ROLE` | No | — | Default role |
 | `SNOWFLAKE_MODE` | No | `readonly` | `readonly` or `readwrite` |
-| `SNOWFLAKE_MAX_ROWS` | No | `1000` | Max rows per query |
+| `SNOWFLAKE_MAX_ROWS` | No | `1000` | Default maximum rows per query |
+| `SNOWFLAKE_KEEP_ALIVE` | No | `true` | Keep pooled sessions alive |
 
 \* Either `SNOWFLAKE_PRIVATE_KEY_PATH` (recommended) or `SNOWFLAKE_PASSWORD` must be provided.
 
@@ -73,59 +75,12 @@ DESC USER my_user;
 -- check column RSA_PUBLIC_KEY_FP
 ```
 
-## Setup
+## Setup by AI client
 
-### Claude Desktop
-
-Add to `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "snowflake": {
-      "command": "npx",
-      "args": ["-y", "mcp-snowflake-db"],
-      "env": {
-        "SNOWFLAKE_ACCOUNT": "your_account.us-east-1",
-        "SNOWFLAKE_USER": "your_user",
-        "SNOWFLAKE_PRIVATE_KEY_PATH": "/path/to/rsa_key.p8",
-        "SNOWFLAKE_PASSPHRASE": "your_passphrase",
-        "SNOWFLAKE_WAREHOUSE": "your_warehouse",
-        "SNOWFLAKE_DATABASE": "your_database",
-        "SNOWFLAKE_SCHEMA": "PUBLIC"
-      }
-    }
-  }
-}
-```
-
-### Claude Code
-
-Add to `.claude/settings.json`:
-
-```json
-{
-  "mcpServers": {
-    "snowflake": {
-      "command": "npx",
-      "args": ["-y", "mcp-snowflake-db"],
-      "env": {
-        "SNOWFLAKE_ACCOUNT": "your_account.us-east-1",
-        "SNOWFLAKE_USER": "your_user",
-        "SNOWFLAKE_PRIVATE_KEY_PATH": "/path/to/rsa_key.p8",
-        "SNOWFLAKE_PASSPHRASE": "your_passphrase",
-        "SNOWFLAKE_WAREHOUSE": "your_warehouse",
-        "SNOWFLAKE_DATABASE": "your_database",
-        "SNOWFLAKE_SCHEMA": "PUBLIC"
-      }
-    }
-  }
-}
-```
-
-### Cursor / Windsurf
-
-Same format as Claude Code — add to your MCP settings with the env vars above.
+See [the client setup guide](docs/clients.md) for copyable, secret-free
+examples for Codex, Claude Code, Claude Desktop, Cursor, VS Code/Copilot,
+Gemini CLI, Windsurf and JetBrains AI Assistant. Start with a read-only
+database account and run the smoke query in the guide before using real data.
 
 ## Tools
 
@@ -164,16 +119,22 @@ Same format as Claude Code — add to your MCP settings with the env vars above.
 
 ## Security
 
-- **Read-only by default** — writes blocked unless `SNOWFLAKE_MODE=readwrite`
+- **Read-only by default** — write tools are disabled unless `SNOWFLAKE_MODE=readwrite`. Use a least-privilege Snowflake role to enforce read-only access in the database; the SQL prefix check is not a security boundary.
 - **SQL validation** — `query` only accepts SELECT/WITH/SHOW/DESCRIBE/EXPLAIN
-- **Bind variables** — prevents SQL injection
-- **No credentials in code** — everything via environment variables
+- **Bind variables** — pass values separately instead of interpolating them into SQL
+- **No credentials in code** — inject secrets through the environment; never commit local config files or keys.
 - **Key-pair auth** — no password needed when using JWT
 
 ## Requirements
 
-- Node.js >= 18
+- Node.js >= 22
 - Snowflake account
+
+## Development and release checks
+
+Run `npm ci`, `npm test`, then `npm pack --dry-run`. Verify the tarball
+installs in a clean project before publishing. Standard output is reserved for
+MCP messages; capture diagnostics from standard error.
 
 ## License
 

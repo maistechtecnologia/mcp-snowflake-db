@@ -1,5 +1,5 @@
 {
-  "name": "mcp-snowflake-db",
+  "name": "@maistechtecnologia/mcp-snowflake-db",
   "version": "1.0.0",
   "description": "MCP server for Snowflake — explore schemas, run queries, write data, and inspect warehouses. Supports key-pair JWT authentication (.p8 PKCS#8 PEM, encrypted or plain). Works with Claude Desktop, Claude Code, and any MCP client.",
   "main": "dist/index.js",
@@ -11,7 +11,8 @@
     "build": "tsc",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm test",
+    "test": "npm run build && node --test"
   },
   "keywords": [
     "mcp",
@@ -44,7 +45,7 @@
     "typescript": "^5.7.0"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.0.0"
   },
   "files": [
     "dist",
@@ -53,10 +54,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/mesquitadev/mcp-snowflake-db"
+    "url": "https://github.com/maistechtecnologia/mcp-snowflake-db"
   },
-  "homepage": "https://github.com/mesquitadev/mcp-snowflake-db#readme",
+  "homepage": "https://github.com/maistechtecnologia/mcp-snowflake-db#readme",
   "bugs": {
-    "url": "https://github.com/mesquitadev/mcp-snowflake-db/issues"
+    "url": "https://github.com/maistechtecnologia/mcp-snowflake-db/issues"
   }
 }

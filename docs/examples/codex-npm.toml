@@ -1,0 +1,18 @@
+# Use only after the pinned version is available. Launch Codex with the database variables set.
+[mcp_servers.snowflake]
+command = "npx"
+args = ["--yes", "@maistechtecnologia/mcp-snowflake-db@1.0.0"]
+env_vars = [
+  "SNOWFLAKE_ACCOUNT",
+  "SNOWFLAKE_USER",
+  "SNOWFLAKE_PRIVATE_KEY_PATH",
+  "SNOWFLAKE_PASSPHRASE",
+  "SNOWFLAKE_PASSWORD",
+  "SNOWFLAKE_WAREHOUSE",
+  "SNOWFLAKE_DATABASE",
+  "SNOWFLAKE_SCHEMA",
+  "SNOWFLAKE_ROLE",
+  "SNOWFLAKE_MODE",
+  "SNOWFLAKE_MAX_ROWS",
+  "SNOWFLAKE_KEEP_ALIVE",
+]
